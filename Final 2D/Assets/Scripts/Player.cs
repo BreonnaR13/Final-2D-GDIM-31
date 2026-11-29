@@ -26,14 +26,13 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
-        //float timer = 
 
         _rigidBody.linearVelocity = new Vector2(
             Input.GetAxis("Horizontal") * _speed,
             _rigidBody.linearVelocity.y
         );
 
-        if (Input.GetKey(KeyCode.UpArrow) && _isGrounded == true) //add is grounded
+        if (Input.GetKey(KeyCode.UpArrow) && _isGrounded == true)
         {
             _rigidBody.linearVelocity = new Vector2(
                 _rigidBody.linearVelocity.x,
@@ -42,12 +41,15 @@ public class Player : MonoBehaviour
              _isGrounded = false;
 
             _animator.SetTrigger("jump");
+            _animator.SetBool("walk", false);
+            _animator.SetBool("idle", false);
         }
 
         if (Input.GetAxis("Horizontal") < 0)
         {
             if (_isGrounded){
                 _animator.SetBool("walk", true);
+                _animator.SetBool("idle", false);
             }
 
             if (_facingLeft == false)
@@ -60,6 +62,7 @@ public class Player : MonoBehaviour
         {
             if (_isGrounded){
                 _animator.SetBool("walk", true);
+                _animator.SetBool("idle", false);
             }
 
             if (_facingLeft == true)
@@ -68,14 +71,30 @@ public class Player : MonoBehaviour
                 _facingLeft = false;
             }
         }
+        else if (Input.GetAxis("Vertical") == 0)
+        {
+            _animator.SetBool("idle", true);
+            _animator.SetBool("walk", false);
+
+        }
+
+        if (Input.GetKey(KeyCode.Space))
+        {
+            _animator.SetTrigger("kick");
+            _animator.SetBool("walk", false);
+            _animator.SetBool("idle", false);
+        }
        
 
     }
     // ------------------------------------------------------------------------
     private void Kick()
     {
-        // Set animation parameter.
+        
         _animator.SetTrigger("kick");
+        _animator.SetBool("walk", false);
+        _animator.SetBool("idle", false);
+
 
         // Either activate left or right kick based on character facing
     }
