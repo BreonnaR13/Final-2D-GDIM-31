@@ -26,19 +26,22 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
-
+        //float timer = 
 
         _rigidBody.linearVelocity = new Vector2(
             Input.GetAxis("Horizontal") * _speed,
             _rigidBody.linearVelocity.y
         );
 
-        if (Input.GetKey(KeyCode.UpArrow)) //add is grounded
+        if (Input.GetKey(KeyCode.UpArrow) && _isGrounded == true) //add is grounded
         {
             _rigidBody.linearVelocity = new Vector2(
                 _rigidBody.linearVelocity.x,
                 _jump
             );
+             _isGrounded = false;
+
+            _animator.SetTrigger("jump");
         }
 
         if (Input.GetAxis("Horizontal") < 0)
@@ -46,7 +49,7 @@ public class Player : MonoBehaviour
             if (_isGrounded){
                 _animator.SetBool("walk", true);
             }
-            
+
             if (_facingLeft == false)
             {
                 _renderer.flipX = true;
@@ -85,7 +88,7 @@ public class Player : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.tag.Equals("ground"))
+        if (collision.gameObject.tag.Equals("Ground"))
         {
             _isGrounded = true;
         }
