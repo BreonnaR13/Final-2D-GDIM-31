@@ -80,9 +80,7 @@ public class Player : MonoBehaviour
 
         if (Input.GetKey(KeyCode.Space))
         {
-            _animator.SetTrigger("kick");
-            _animator.SetBool("walk", false);
-            _animator.SetBool("idle", false);
+            Kick();
         }
        
 
@@ -90,11 +88,17 @@ public class Player : MonoBehaviour
     // ------------------------------------------------------------------------
     private void Kick()
     {
-        
         _animator.SetTrigger("kick");
         _animator.SetBool("walk", false);
         _animator.SetBool("idle", false);
 
+        if (_facingLeft == false){
+            _kickRight.SetActive(true);
+        }
+
+        if (_facingLeft == true){
+            _kickLeft.SetActive(true);
+        }
 
         // Either activate left or right kick based on character facing
     }

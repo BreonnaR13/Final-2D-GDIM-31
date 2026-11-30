@@ -26,7 +26,13 @@ public class Kickable : MonoBehaviour
         // Add the input force to the rigidbody to make the item fly.
 
         // Let the GameController know this object was kicked.
+
+        //_rigidbody.AddForce(new Vector2(-1, 1) * _inertia, ForceMode2D.Impulse);
+        
+        //_rigidbody.AddForce(new Vector2(1, 1) * _inertia, ForceMode2D.Impulse);
+        
     }
+    
 
     // ------------------------------------------------------------------------
     private void OnCollisionEnter2D(Collision2D collision)
