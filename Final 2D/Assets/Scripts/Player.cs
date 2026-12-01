@@ -5,6 +5,8 @@ public class Player : MonoBehaviour
 {
     [SerializeField] private GameObject _kickLeft;
     [SerializeField] private GameObject _kickRight;
+    [SerializeField] private Transform leftTransform;
+    [SerializeField] private Transform rightTransform;
     [SerializeField] private GameController _gameController;
     // Add member variables to store references to this GameObject's 
     //      Rigidbody, Animator, and SpriteRenderer. **DONE**
@@ -26,6 +28,9 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
+        Transform playerTransform = gameObject.GetComponent<Transform>();
+        leftTransform.position = new Vector3 (playerTransform.position.x - 1, playerTransform.position.y, playerTransform.position.z);
+        rightTransform.position = new Vector3 (playerTransform.position.x + 1, playerTransform.position.y, playerTransform.position.z);
 
         _rigidBody.linearVelocity = new Vector2(
             Input.GetAxis("Horizontal") * _speed,

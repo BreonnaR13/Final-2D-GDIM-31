@@ -1,4 +1,5 @@
 using UnityEngine;
+//THIS FILE IS CONNECTED TO THE ITEMS (tag == "kickable")
 
 // Add an enum to represent an item's rarity.
 
@@ -23,20 +24,36 @@ public class Kickable : MonoBehaviour
     {
         // Set the 'was kicked' flag.
 
+        _wasKicked = true;
+
+
+        Debug.Log(_wasKicked);
+        //_rigidbody.AddForce(new Vector3(5,5,0), ForceMode2D.Impulse);
+
         // Add the input force to the rigidbody to make the item fly.
 
         // Let the GameController know this object was kicked.
 
-        //_rigidbody.AddForce(new Vector2(-1, 1) * _inertia, ForceMode2D.Impulse);
+        //_rigidbody.AddForce(force, ForceMode2D.Impulse);
         
-        //_rigidbody.AddForce(new Vector2(1, 1) * _inertia, ForceMode2D.Impulse);
         
     }
-    
 
     // ------------------------------------------------------------------------
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (collision.gameObject.tag.Equals("leftkick"))
+        {
+            Kick(new Vector3(-5,5,0));
+            _rigidbody.AddForce(new Vector3(-5,5,0), ForceMode2D.Impulse);
+        }
+
+        if (collision.gameObject.tag.Equals("rightkick"))
+        {
+            Kick(new Vector3(5,5,0));
+            _rigidbody.AddForce(new Vector3(5,5,0), ForceMode2D.Impulse);
+        }
+
         // If this object was kicked, explode.
     }
 

@@ -6,6 +6,9 @@ public class HUD : MonoBehaviour
 {
     [SerializeField] private Transform _checklistParent;
     [SerializeField] private ChecklistItemUI _checklistItemPrefab;
+    [SerializeField] private GameObject _wine;
+    [SerializeField] private GameObject _sandwich;
+    [SerializeField] private GameObject _steak;
     // Add member variables for all of the Text you'll need to update.
 
     private List<ChecklistItemUI> _checklistItems;
@@ -17,6 +20,12 @@ public class HUD : MonoBehaviour
         //      create a new ChecklistItemUI GameObject.
         // Set its parent to _checklistParent.
         // Use the correct method in ChecklistItemUI to setup its required item.
+        for (int i = 0; i < items.Count; i++){
+            ChecklistItemUI itemObject = Instantiate(_checklistItemPrefab, _checklistParent);
+            _checklistItems.Add(itemObject);
+        }
+
+
         
     }
 
@@ -26,6 +35,7 @@ public class HUD : MonoBehaviour
         // Find the ChecklistItem in _checklistItems whose required item is the
         //      'item' input for this method.
         // Tell that item we found it!
+        
     }
 
     // ------------------------------------------------------------------------

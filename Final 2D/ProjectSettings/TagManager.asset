@@ -5,7 +5,9 @@ TagManager:
   serializedVersion: 3
   tags:
   - Ground
-  - Kick
+  - rightkick
+  - leftkick
+  - kickable
   layers:
   - Default
   - TransparentFX
