@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameController : MonoBehaviour
 {
@@ -9,6 +10,10 @@ public class GameController : MonoBehaviour
     [SerializeField] private GameOverUI _gameOverUI;
     [SerializeField] private Player _player;
     [SerializeField] private float _maxTimeSeconds;
+    [SerializeField] public List<GameObject> reqObjects;
+    [SerializeField] public List<Image> checks;
+    [SerializeField] private Sprite doneCheck;
+
     // Add a member variable that's a LIST (or ARRAY) of all of the objects
     //      that the player is required to kick.
     // This variable should be editable from the inspector.
@@ -19,12 +24,16 @@ public class GameController : MonoBehaviour
     private float _timeRemaining;
     private bool _runGame;
 
+
     // ------------------------------------------------------------------------
     private void Start()
     {
         SetGameEnabled(false);
 
-        // Tell the HUD what the required items are.
+        _hud.SetRequiredItems (reqObjects);
+
+        // Tell the HUD what the required items are. YAY
+
     }
 
     // ------------------------------------------------------------------------
@@ -41,6 +50,16 @@ public class GameController : MonoBehaviour
                 EndGame();
             }
         }
+
+//Added this 
+        for (int i = 0; i < reqObjects.Count; i++)
+        {
+            if (reqObjects[i].tag.Equals("hasbeenkicked"))
+            {
+                checks[i].GetComponent<Image>().sprite = doneCheck;
+            }
+        }
+
     }
 
     // ------------------------------------------------------------------------

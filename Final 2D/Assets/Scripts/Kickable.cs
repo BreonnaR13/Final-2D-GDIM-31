@@ -34,6 +34,9 @@ public class Kickable : MonoBehaviour
 
         // Let the GameController know this object was kicked.
 
+
+        //*************UWIEFGAOIYWG QEIFUMWIEUFHMIUWEHNFOUYWEGN
+
         //_rigidbody.AddForce(force, ForceMode2D.Impulse);
         
         
@@ -46,12 +49,14 @@ public class Kickable : MonoBehaviour
         {
             Kick(new Vector3(-5,5,0));
             _rigidbody.AddForce(new Vector3(-5,5,0), ForceMode2D.Impulse);
+            gameObject.tag = "hasbeenkicked";
         }
 
         if (collision.gameObject.tag.Equals("rightkick"))
         {
             Kick(new Vector3(5,5,0));
             _rigidbody.AddForce(new Vector3(5,5,0), ForceMode2D.Impulse);
+            gameObject.tag = "hasbeenkicked";
         }
 
         // If this object was kicked, explode.

@@ -105,6 +105,7 @@ public class Player : MonoBehaviour
             _kickLeft.SetActive(true);
         }
 
+
         // Either activate left or right kick based on character facing
     }
 
