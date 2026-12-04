@@ -123,7 +123,9 @@ public class GameController : MonoBehaviour
 
         for (int i = 0; i < _common.Count; i++)
         {
-            if (_common[i] == gameObject)
+            if (_common[i] == gameObject){
+                
+            }
         }
         
         switch (rareness){
