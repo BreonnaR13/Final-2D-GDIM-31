@@ -29,9 +29,7 @@ public class HUD : MonoBehaviour
             _checklistItems.Add(itemObject);
             _checklistItemPrefab.SetItem(items[i]);
             
-
             //itemObject.GetComponent<Image>().sprite = items[i].GetComponent<SpriteRenderer>().sprite;
-
 
         }
         

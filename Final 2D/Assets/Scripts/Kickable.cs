@@ -3,10 +3,22 @@ using UnityEngine;
 
 // Add an enum to represent an item's rarity.
 
+public enum Rarity{ //Applejack, Fluttershy, Twilight Sparkle, Rainbow Dash, Pinkie Pie
+    common = 1,
+    uncommon = 2,
+    rare = 3,
+}
+
 public class Kickable : MonoBehaviour
 {
     [SerializeField] private Rigidbody2D _rigidbody;
     [SerializeField] private GameObject _explosionVfxPrefab;
+    [SerializeField] private Animator _animator;
+
+
+    private bool kicked;
+
+    //[SerializeField] private SpriteRenderer _explosionPrefab;
     // Add a member variable to represent this item's rarity.
 
     private bool _wasKicked;
@@ -17,6 +29,7 @@ public class Kickable : MonoBehaviour
     private void Start ()
     {
         _gameController = GameObject.FindFirstObjectByType<GameController>();
+        bool kicked = false;
     }
 
     // ------------------------------------------------------------------------
@@ -26,37 +39,36 @@ public class Kickable : MonoBehaviour
 
         _wasKicked = true;
 
-
         Debug.Log(_wasKicked);
-        //_rigidbody.AddForce(new Vector3(5,5,0), ForceMode2D.Impulse);
+        _rigidbody.AddForce(force, ForceMode2D.Impulse);
 
         // Add the input force to the rigidbody to make the item fly.
 
         // Let the GameController know this object was kicked.
-
-
-        //*************UWIEFGAOIYWG QEIFUMWIEUFHMIUWEHNFOUYWEGN
-
-        //_rigidbody.AddForce(force, ForceMode2D.Impulse);
-        
-        
+                
     }
 
     // ------------------------------------------------------------------------
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (kicked)
+        {
+            Explode();
+        }
+
         if (collision.gameObject.tag.Equals("leftkick"))
         {
-            Kick(new Vector3(-5,5,0));
-            _rigidbody.AddForce(new Vector3(-5,5,0), ForceMode2D.Impulse);
+            Kick(new Vector3(-10,10,0));
             gameObject.tag = "hasbeenkicked";
+            kicked = true;
+            //Explode();
         }
 
         if (collision.gameObject.tag.Equals("rightkick"))
         {
-            Kick(new Vector3(5,5,0));
-            _rigidbody.AddForce(new Vector3(5,5,0), ForceMode2D.Impulse);
+            Kick(new Vector3(10,10,0));
             gameObject.tag = "hasbeenkicked";
+            kicked = true;
         }
 
         // If this object was kicked, explode.
@@ -67,6 +79,12 @@ public class Kickable : MonoBehaviour
     {
         // Create the explosion VFX.
 
+        GameObject explosion = Instantiate(_explosionVfxPrefab);
+        explosion.GetComponent<Transform>().position = gameObject.GetComponent<Transform>().position;
+        Destroy(gameObject.GetComponent<SpriteRenderer>());
+        Destroy(gameObject.GetComponent<CapsuleCollider2D>());
+        
+        //Destroy(explosion);
         // Destroy this item.
     }
 }

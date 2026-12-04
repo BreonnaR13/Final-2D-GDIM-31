@@ -37,7 +37,7 @@ public class Player : MonoBehaviour
             _rigidBody.linearVelocity.y
         );
 
-        if (Input.GetKey(KeyCode.UpArrow) && _isGrounded == true)
+        if ((Input.GetKey(KeyCode.UpArrow) || (Input.GetKey(KeyCode.W))) && _isGrounded == true)
         {
             _rigidBody.linearVelocity = new Vector2(
                 _rigidBody.linearVelocity.x,

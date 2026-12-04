@@ -14,6 +14,11 @@ public class GameController : MonoBehaviour
     [SerializeField] public List<Image> checks;
     [SerializeField] private Sprite doneCheck;
 
+    [SerializeField] public List<GameObject> _common;
+    [SerializeField] public List<GameObject> _uncommon;
+    [SerializeField] public List<GameObject> _rare;
+
+
     // Add a member variable that's a LIST (or ARRAY) of all of the objects
     //      that the player is required to kick.
     // This variable should be editable from the inspector.
@@ -23,6 +28,8 @@ public class GameController : MonoBehaviour
     private int _rarePoints;
     private float _timeRemaining;
     private bool _runGame;
+
+    private Rarity rareness;
 
 
     // ------------------------------------------------------------------------
@@ -113,9 +120,26 @@ public class GameController : MonoBehaviour
         // Use a switch statement.
         // Based on the rarity of the object kicked, change the number of points
         //      for that rarity category.
-        
 
-        // Tell the HUD what item was kicked, and how many points we now have.
+        for (int i = 0; i < _common.Count; i++)
+        {
+            if (_common[i] == gameObject)
+        }
         
+        switch (rareness){
+            case Rarity.common:
+                _commonPoints++;
+                break;
+            case Rarity.uncommon:
+                _uncommonPoints++;
+                break;
+            case Rarity.rare:
+                _rarePoints++;
+                break;
+        }
+
+
     }
+        // Tell the HUD what item was kicked, and how many points we now have.
+
 }
