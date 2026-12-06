@@ -14,6 +14,7 @@ public class Kickable : MonoBehaviour
     [SerializeField] private Rigidbody2D _rigidbody;
     [SerializeField] private GameObject _explosionVfxPrefab;
     [SerializeField] private Animator _animator;
+    [SerializeField] private AudioSource _explodeSoundPrefab;
 
 
     private bool kicked;
@@ -54,6 +55,7 @@ public class Kickable : MonoBehaviour
         if (kicked)
         {
             Explode();
+            _gameController.Kicked(gameObject);
         }
 
         if (collision.gameObject.tag.Equals("leftkick"))
@@ -61,7 +63,6 @@ public class Kickable : MonoBehaviour
             Kick(new Vector3(-10,10,0));
             gameObject.tag = "hasbeenkicked";
             kicked = true;
-            //Explode();
         }
 
         if (collision.gameObject.tag.Equals("rightkick"))
@@ -83,6 +84,9 @@ public class Kickable : MonoBehaviour
         explosion.GetComponent<Transform>().position = gameObject.GetComponent<Transform>().position;
         Destroy(gameObject.GetComponent<SpriteRenderer>());
         Destroy(gameObject.GetComponent<CapsuleCollider2D>());
+
+        AudioSource explodeSound = Instantiate(_explodeSoundPrefab);
+        
         
         //Destroy(explosion);
         // Destroy this item.

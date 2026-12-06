@@ -28,6 +28,7 @@ public class GameController : MonoBehaviour
     private int _rarePoints;
     private float _timeRemaining;
     private bool _runGame;
+    private int endPoints;
 
     private Rarity rareness;
 
@@ -55,6 +56,8 @@ public class GameController : MonoBehaviour
             if (_timeRemaining <= 0)
             {
                 EndGame();
+                _gameOverUI.gameObject.SetActive(true);
+                _gameOverUI.Activate(_commonPoints, _uncommonPoints, _rarePoints, endPoints);
             }
         }
 
@@ -101,6 +104,9 @@ public class GameController : MonoBehaviour
 
         // Calculate the player's total points.
 
+        endPoints = (_commonPoints * (int) Rarity.common) + ( _uncommonPoints * (int) Rarity.uncommon) + ( _rarePoints * (int) Rarity.rare);
+        Debug.Log(endPoints);
+
         // Tell the GameOverUI.
     }
 
@@ -115,21 +121,39 @@ public class GameController : MonoBehaviour
     // ------------------------------------------------------------------------
     // You will need to ADD PARAMETERS to this method to represent the GameObject
     //  kicked and the rarity of that object.
-    public void Kicked()
+    public void Kicked(GameObject kickedObject) //call this in the player thing maybe???
     {
         // Use a switch statement.
         // Based on the rarity of the object kicked, change the number of points
         //      for that rarity category.
 
+        Debug.Log("THE ITEM HAS BEEN KCIKED YAY");
+        Debug.Log(kickedObject);
+
         for (int i = 0; i < _common.Count; i++)
         {
-            if (_common[i] == gameObject){
-                
+            if (_common[i] == kickedObject){
+                rareness = Rarity.common;
+            }
+        }
+
+        for (int i = 0; i < _uncommon.Count; i++)
+        {
+            if (_uncommon[i] == kickedObject){
+                rareness = Rarity.uncommon;
+            }
+        }
+
+        for (int i = 0; i < _rare.Count; i++)
+        {
+            if (_rare[i] == kickedObject){
+                rareness = Rarity.rare;
             }
         }
         
         switch (rareness){
             case Rarity.common:
+                Debug.Log(_commonPoints);
                 _commonPoints++;
                 break;
             case Rarity.uncommon:
@@ -139,6 +163,8 @@ public class GameController : MonoBehaviour
                 _rarePoints++;
                 break;
         }
+
+        _hud.UpdatePointsText(_commonPoints, _uncommonPoints, _rarePoints);
 
 
     }

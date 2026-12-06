@@ -49,6 +49,12 @@ TagManager:
   - name: Particles
     uniqueID: 2887954325
     locked: 0
+  - name: FrontScene
+    uniqueID: 2219067141
+    locked: 0
+  - name: BackScene
+    uniqueID: 1093404027
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []

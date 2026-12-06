@@ -7,9 +7,12 @@ public class HUD : MonoBehaviour
 {
     [SerializeField] private Transform _checklistParent;
     [SerializeField] private ChecklistItemUI _checklistItemPrefab;
-    [SerializeField]private TextMeshProUGUI timerText; //added
+    [SerializeField] private TextMeshProUGUI timerText; //added
     //private GameController GC; //to get to the required list of objects READ THIS PLEASE
     // Add member variables for all of the Text you'll need to update.
+    [SerializeField] private TextMeshProUGUI comText;
+    [SerializeField] private TextMeshProUGUI uncomText;
+    [SerializeField] private TextMeshProUGUI rareText;
 
     [SerializeField] private List<ChecklistItemUI> _checklistItems;
 
@@ -50,7 +53,10 @@ public class HUD : MonoBehaviour
     // ------------------------------------------------------------------------
     public void UpdatePointsText (int commonPoints, int uncommonPoints, int rarePoints)
     {
-        // Update all of the text.
+        comText.text = commonPoints.ToString();
+        uncomText.text = uncommonPoints.ToString();
+        rareText.text = rarePoints.ToString();
+
     }
 
     // ------------------------------------------------------------------------
