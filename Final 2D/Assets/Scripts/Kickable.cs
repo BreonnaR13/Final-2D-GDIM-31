@@ -52,22 +52,25 @@ public class Kickable : MonoBehaviour
     // ------------------------------------------------------------------------
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (kicked)
+        if (kicked && !(collision.gameObject.tag.Equals("player")) && !(collision.gameObject.tag.Equals("MainCamera")) && !(collision.gameObject.tag.Equals("leftkick")) && !(collision.gameObject.tag.Equals("rightkick")))
         {
             Explode();
             _gameController.Kicked(gameObject);
+            Debug.Log("_________________________________________________");
+            Debug.Log(collision.gameObject);
+            Debug.Log("_________________________________________________");
         }
 
         if (collision.gameObject.tag.Equals("leftkick"))
         {
-            Kick(new Vector3(-10,10,0));
+            Kick(new Vector3(-15,15,0));
             gameObject.tag = "hasbeenkicked";
             kicked = true;
         }
 
         if (collision.gameObject.tag.Equals("rightkick"))
         {
-            Kick(new Vector3(10,10,0));
+            Kick(new Vector3(15,15,0));
             gameObject.tag = "hasbeenkicked";
             kicked = true;
         }
