@@ -63,14 +63,14 @@ public class Kickable : MonoBehaviour
 
         if (collision.gameObject.tag.Equals("leftkick"))
         {
-            Kick(new Vector3(-15,15,0));
+            Kick(new Vector3(-10,10,0));
             gameObject.tag = "hasbeenkicked";
             kicked = true;
         }
 
         if (collision.gameObject.tag.Equals("rightkick"))
         {
-            Kick(new Vector3(15,15,0));
+            Kick(new Vector3(10,10,0));
             gameObject.tag = "hasbeenkicked";
             kicked = true;
         }
@@ -85,8 +85,10 @@ public class Kickable : MonoBehaviour
 
         GameObject explosion = Instantiate(_explosionVfxPrefab);
         explosion.GetComponent<Transform>().position = gameObject.GetComponent<Transform>().position;
-        Destroy(gameObject.GetComponent<SpriteRenderer>());
-        Destroy(gameObject.GetComponent<CapsuleCollider2D>());
+        //Destroy(gameObject.GetComponent<SpriteRenderer>());
+        //Destroy(gameObject.GetComponent<CapsuleCollider2D>());
+
+        gameObject.SetActive(false);
 
         AudioSource explodeSound = Instantiate(_explodeSoundPrefab);
         
